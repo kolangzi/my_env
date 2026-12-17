@@ -21,7 +21,7 @@ Portable dotfiles repository for Neovim, Bash (remote Linux servers via SSH/tmux
 - **Config load order**: bootstrap lazy.nvim → `globals.lua` → `keymaps.lua` → `options.lua` → `lazy.setup("plugins")`
 - **Plugin manager**: lazy.nvim, auto-discovers all files in `lua/plugins/`
 - **Completion stack**: blink.cmp (Rust-based, builds from source via cargo) + copilot.lua → blink-cmp-copilot adapter. Copilot's native inline UI is disabled; all suggestions flow through blink.cmp only (score_offset=1000)
-- **Clipboard**: OSC 52 for copy (works over SSH). In tmux, paste falls back to register `"`. Outside tmux, full OSC 52 paste.
+- **Clipboard**: OSC 52 for copy and paste (works over SSH). The first paste into each register probes whether the terminal answers OSC 52 read queries (500ms); if not (e.g. herdr, or tmux without `set-clipboard on`), paste returns what this nvim last copied for the rest of the session.
 - **Tree-sitter queries**: Custom aerial.scm for C/C++ in `nvim/after/queries/`
 
 ### Shell
@@ -45,7 +45,7 @@ Portable dotfiles repository for Neovim, Bash (remote Linux servers via SSH/tmux
 ## Key Design Decisions
 
 - **Remote-first**: All config must work over SSH. No GUI assumptions.
-- **tmux-aware**: Clipboard handling differs inside/outside tmux.
+- **Probe, don't guess**: Clipboard read support is detected at runtime, not from multiplexer env vars.
 - **No expandtab by default**: Uses real tabs. F6 toggles, F7/F8 switch tab size (4/8).
 - **Tab-based workflow**: F2/F3 navigate tabs, F9 creates new tab.
 - **Black-hole register**: `x`, `c`, `s` use `"_` to prevent clipboard pollution.
