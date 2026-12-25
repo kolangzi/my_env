@@ -20,6 +20,27 @@ return {
 		-- local theme = "nightfox"
 		-- local theme = "vscode"
 		-- local theme = "tokyonight-night"
+		-- wave's colors on a neutral black background instead of its bluish one
+		require("kanagawa").setup({
+			colors = {
+				theme = {
+					wave = {
+						ui = {
+							bg = "#141414",
+							bg_gutter = "none",
+							bg_dim = "#101010",
+							bg_m3 = "#0c0c0c",
+							bg_m2 = "#101010",
+							bg_m1 = "#181818",
+							bg_p1 = "#222222",
+							bg_p2 = "#2c2c2c",
+							float = { bg = "#141414", bg_border = "#141414" },
+							pmenu = { bg = "#1c1c1c", bg_sbar = "#1c1c1c" },
+						},
+					},
+				},
+			},
+		})
 		vim.cmd("colorscheme " .. theme)
 
 --		if theme == "jellybeans" then
